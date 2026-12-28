@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<paths>
+    <files-path name="photo_vault" path="photo_vault/" />
+    <files-path name="camera_temp" path="camera_temp/" />
+    <cache-path name="shared_reports" path="reports/" />
+    <cache-path name="compressed_tmp" path="compressed_tmp/" />
+</paths>

@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Aplikasi Plant 2 - Industrial Systematic</title>
+    <meta name="description" content="Aplikasi Plant 2 - Inspeksi harian alat berat (Rigid & Artic), BAP, Backlog, dan Aktivitas mekanik tambang terintegrasi Google Sheets, WhatsApp, dan cetak PDF." />
+    <meta property="og:title" content="Aplikasi Plant 2 - Industrial Systematic" />
+    <meta property="og:description" content="Aplikasi Plant 2 - Inspeksi harian alat berat (Rigid & Artic), BAP, Backlog, dan Aktivitas mekanik tambang terintegrasi Google Sheets, WhatsApp, dan cetak PDF." />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Poppins:wght@400;500;600;700&family=Roboto:wght@400;500;700&family=Space+Grotesk:wght@500;600;700&family=Syne:wght@700;800&display=swap">
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Poppins:wght@400;500;600;700&family=Roboto:wght@400;500;700&family=Space+Grotesk:wght@500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+    <noscript>
+      <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Poppins:wght@400;500;600;700&family=Roboto:wght@400;500;700&family=Space+Grotesk:wght@500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+    </noscript>
+    <script>
+      (function() {
+        try {
+          var t = localStorage.getItem('plant2_theme');
+          if (!t && window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) {
+            t = 'light';
+          }
+          if (t === 'light') {
+            document.documentElement.setAttribute('data-theme', 'light');
+            document.documentElement.classList.add('light');
+          } else {
+            document.documentElement.setAttribute('data-theme', 'dark');
+            document.documentElement.classList.add('dark');
+          }
+          var rawSettings = localStorage.getItem('fleetcheck_app_settings_v1');
+          if (rawSettings) {
+            var parsed = JSON.parse(rawSettings);
+            var app = parsed && parsed.appearance;
+            if (app) {
+              var px = Number(app.baseFontSizePx);
+              if (px >= 12 && px <= 22) {
+                document.documentElement.style.fontSize = px + 'px';
+              }
+              var fontStacks = {
+                DEFAULT: "'Inter', -apple-system, BlinkMacSystemFont, sans-serif",
+                INTER: "'Inter', sans-serif",
+                PLUS_JAKARTA: "'Plus Jakarta Sans', sans-serif",
+                ROBOTO: "'Roboto', sans-serif",
+                POPPINS: "'Poppins', sans-serif",
+                IBM_PLEX: "'IBM Plex Sans', sans-serif",
+                SPACE_GROTESK: "'Space Grotesk', sans-serif",
+                JETBRAINS_MONO: "'JetBrains Mono', monospace",
+                SYSTEM: "system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif"
+              };
+              var chosen = fontStacks[app.fontFamily] || fontStacks.DEFAULT;
+              document.documentElement.style.setProperty('--app-font-sans', chosen);
+              if (app.fontFamily && app.fontFamily !== 'DEFAULT' && app.applyFontGlobally !== false) {
+                document.documentElement.style.setProperty('--app-font-display', chosen);
+                document.documentElement.style.setProperty('--app-font-mono', chosen);
+              }
+            }
+          }
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body class="bg-[var(--bg,#111113)] text-[var(--ink,#f2efeb)] antialiased selection:bg-[#facc15] selection:text-[#111113]">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
+
